@@ -15,7 +15,8 @@ internal data class StudyEntry(
 )
 
 internal class StudyCloud(uid: String) {
-    private val profile = FirebaseFirestore.getInstance().collection("users").document(uid)
+    private val profile = FirebaseFirestore.getInstance().
+    collection("users").document(uid)
     private val entries = profile.collection("studyEntries")
 
     fun observeProfile(update: (String, String, List<String>) -> Unit, failure: () -> Unit) =
